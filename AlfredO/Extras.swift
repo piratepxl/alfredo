@@ -3,6 +3,18 @@
 import AppKit
 import Carbon.HIToolbox
 
+// MARK: - Lingua
+// L'interfaccia segue la lingua del Mac (o quella scelta per AlfredO in
+// Impostazioni di Sistema → Generali → Lingua e Zona → Applicazioni):
+// italiano se è la prima lingua preferita, altrimenti inglese.
+
+enum L10n {
+    static let isItalian: Bool = (Locale.preferredLanguages.first ?? "en").lowercased().hasPrefix("it")
+}
+
+/// Restituisce il testo nella lingua dell'interfaccia.
+func L(_ it: String, _ en: String) -> String { L10n.isItalian ? it : en }
+
 // MARK: - Preferenze
 
 enum Prefs {
@@ -11,12 +23,12 @@ enum Prefs {
 
     /// Interruttori del sottomenu "Comportamento": chiave, titolo, valore predefinito.
     static let toggles: [(key: String, title: String, def: Bool)] = [
-        ("acceleration", "Accelerazione tenendo premuto", true),
-        ("softMute", "Muto e preset morbidi (fade)", true),
-        ("syncWithMonitor", "Segui i tasti del monitor", true),
-        ("restoreOnWake", "Ripristina il volume al risveglio", true),
-        ("scrollWheel", "Rotellina del mouse sull'icona", true),
-        ("hotKeys", "Scorciatoie ⌃⌥ ↑ ↓ 0 1 2 3", true),
+        ("acceleration", L("Accelerazione tenendo premuto", "Accelerate when held"), true),
+        ("softMute", L("Muto e preset morbidi (fade)", "Gentle mute and presets (fade)"), true),
+        ("syncWithMonitor", L("Segui i tasti del monitor", "Follow the monitor's buttons"), true),
+        ("restoreOnWake", L("Ripristina il volume al risveglio", "Restore volume on wake"), true),
+        ("scrollWheel", L("Rotellina del mouse sull'icona", "Scroll on the menu bar icon"), true),
+        ("hotKeys", L("Scorciatoie ⌃⌥ ↑ ↓ 0 1 2 3", "Shortcuts ⌃⌥ ↑ ↓ 0 1 2 3"), true),
     ]
     static func isOn(_ key: String) -> Bool { bool(key, toggles.first { $0.key == key }?.def ?? false) }
     static func toggle(_ key: String) { d.set(!isOn(key), forKey: key) }
@@ -43,7 +55,7 @@ enum Prefs {
     }
 
     /// Tre preset di volume.
-    static let presetNames = ["Notte", "Film", "Musica"]
+    static let presetNames = [L("Notte", "Night"), L("Film", "Film"), L("Musica", "Music")]
     static var presets: [Int] {
         get { (d.array(forKey: "presets") as? [Int]).flatMap { $0.count == 3 ? $0 : nil } ?? [15, 40, 55] }
         set { d.set(newValue, forKey: "presets") }

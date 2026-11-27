@@ -48,6 +48,8 @@ Quando l'audio del Mac esce verso un monitor (HDMI o DisplayPort), macOS non pu�
 - 🔄 **Ricollega monitor** (⌘R): utile dopo aver scollegato e ricollegato il cavo.
 - 💻 **Riga di comando:** `--get` e `--set` per leggere e impostare il volume da Terminale o da script.
 
+> 🌐 **Lingua:** l'app parla **italiano** e **inglese** e segue la lingua del Mac. Puoi anche scegliere una lingua solo per AlfredO in *Impostazioni di Sistema → Generali → Lingua e Zona → Applicazioni*.
+
 <p align="center"><img src="assets/themes.png" width="760" alt="I temi dell'indicatore: Hi-End, VU meter, Classico"></p>
 
 ## Monitor compatibili

@@ -141,7 +141,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: Preferenze
     /// Passo dei tasti volume in unità DDC; 0 = standard macOS (1/16 della scala).
     static let stepChoices: [(Int, String)] = [
-        (1, "1 · finissimo (audiofilo)"), (2, "2 · fine"), (3, "3"), (5, "5"), (0, "Standard macOS (1/16)")]
+        (1, L("1 · finissimo (audiofilo)", "1 · finest (audiophile)")), (2, L("2 · fine", "2 · fine")), (3, "3"), (5, "5"),
+        (0, L("Standard macOS (1/16)", "macOS standard (1/16)"))]
     var volumeStep: Int {
         get { UserDefaults.standard.object(forKey: "volumeStep") as? Int ?? 1 }
         set { UserDefaults.standard.set(newValue, forKey: "volumeStep") }
@@ -171,11 +172,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let resumeMenu = NSMenu()
     let behaviourMenu = NSMenu()
     let styleMenu = NSMenu()
-    lazy var moveHUDItem = item("Sposta l'indicatore…", #selector(toggleMoveHUD))
-    lazy var resetHUDItem = item("Posizione predefinita", #selector(resetHUDPosition))
-    let valueInBarItem = NSMenuItem(title: "Mostra il volume nella barra dei menu", action: #selector(toggleValueInBar), keyEquivalent: "")
-    let onlyDisplayItem = NSMenuItem(title: "Solo se l'audio esce dal monitor", action: #selector(toggleOnlyDisplay), keyEquivalent: "")
-    let loginItem = NSMenuItem(title: "Avvia al login", action: #selector(toggleLogin), keyEquivalent: "")
+    lazy var moveHUDItem = item(L("Sposta l'indicatore…", "Move the indicator…"), #selector(toggleMoveHUD))
+    lazy var resetHUDItem = item(L("Posizione predefinita", "Default position"), #selector(resetHUDPosition))
+    let valueInBarItem = NSMenuItem(title: L("Mostra il volume nella barra dei menu", "Show the volume in the menu bar"), action: #selector(toggleValueInBar), keyEquivalent: "")
+    let onlyDisplayItem = NSMenuItem(title: L("Solo se l'audio esce dal monitor", "Only when sound goes to the monitor"), action: #selector(toggleOnlyDisplay), keyEquivalent: "")
+    let loginItem = NSMenuItem(title: L("Avvia al login", "Open at login"), action: #selector(toggleLogin), keyEquivalent: "")
 
     func applicationDidFinishLaunching(_ n: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -237,33 +238,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             storeMenu.addItem(item(Prefs.presetNames[i], #selector(storePresetItem(_:)), tag: i))
         }
         presetMenu.addItem(.separator())
-        presetMenu.addItem(submenu("Memorizza il volume attuale in", storeMenu))
+        presetMenu.addItem(submenu(L("Memorizza il volume attuale in", "Store the current volume in"), storeMenu))
         menu.addItem(submenu("Preset", presetMenu))
         menu.addItem(.separator())
 
         // Passo del volume
         for (value, title) in Self.stepChoices { stepMenu.addItem(item(title, #selector(chooseStep(_:)), tag: value)) }
         stepMenu.addItem(.separator())
-        let hint = NSMenuItem(title: "⌥⇧ + tasti volume: sempre passo 1", action: nil, keyEquivalent: "")
+        let hint = NSMenuItem(title: L("⌥⇧ + tasti volume: sempre passo 1", "⌥⇧ + volume keys: always step 1"), action: nil, keyEquivalent: "")
         hint.isEnabled = false
         stepMenu.addItem(hint)
-        menu.addItem(submenu("Passo del volume", stepMenu))
+        menu.addItem(submenu(L("Passo del volume", "Volume step"), stepMenu))
 
         // Volume massimo
         for v in Prefs.limitChoices {
-            limitMenu.addItem(item(v == 0 ? "Nessun limite" : "\(v)", #selector(chooseLimit(_:)), tag: v))
+            limitMenu.addItem(item(v == 0 ? L("Nessun limite", "No limit") : "\(v)", #selector(chooseLimit(_:)), tag: v))
         }
-        menu.addItem(submenu("Volume massimo", limitMenu))
+        menu.addItem(submenu(L("Volume massimo", "Maximum volume"), limitMenu))
 
         // Ripartenza da zero
         for v in Prefs.resumeChoices {
-            resumeMenu.addItem(item(v == 0 ? "Disattivata (riparte da 1)" : "Riparti da \(v)", #selector(chooseResume(_:)), tag: v))
+            resumeMenu.addItem(item(v == 0 ? L("Disattivata (riparte da 1)", "Off (start from 1)") : L("Riparti da \(v)", "Start from \(v)"), #selector(chooseResume(_:)), tag: v))
         }
-        menu.addItem(submenu("Ripartenza da zero", resumeMenu))
+        menu.addItem(submenu(L("Ripartenza da zero", "Start from zero"), resumeMenu))
 
         // Comportamento
         for t in Prefs.toggles { behaviourMenu.addItem(item(t.title, #selector(toggleBehaviour(_:)), object: t.key)) }
-        menu.addItem(submenu("Comportamento", behaviourMenu))
+        menu.addItem(submenu(L("Comportamento", "Behaviour"), behaviourMenu))
         menu.addItem(.separator())
 
         // Indicatore a schermo
@@ -274,11 +275,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             styleMenu.addItem(i)
         }
         styleMenu.addItem(.separator())
-        styleMenu.addItem(item("Anteprima", #selector(previewIndicator)))
+        styleMenu.addItem(item(L("Anteprima", "Preview"), #selector(previewIndicator)))
         styleMenu.addItem(.separator())
         styleMenu.addItem(moveHUDItem)
         styleMenu.addItem(resetHUDItem)
-        menu.addItem(submenu("Indicatore a schermo", styleMenu))
+        menu.addItem(submenu(L("Indicatore a schermo", "On-screen indicator"), styleMenu))
         valueInBarItem.target = self
         menu.addItem(valueInBarItem)
         menu.addItem(.separator())
@@ -287,21 +288,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(onlyDisplayItem)
         loginItem.target = self
         menu.addItem(loginItem)
-        menu.addItem(item("Ricollega monitor", #selector(reconnect), key: "r"))
+        menu.addItem(item(L("Ricollega monitor", "Reconnect monitor"), #selector(reconnect), key: "r"))
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Esci", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: L("Esci da AlfredO", "Quit AlfredO"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
         refreshMenu()
     }
 
     func refreshMenu() {
         if ddc == nil {
-            statusLine.title = "Nessun monitor DDC trovato"
+            statusLine.title = L("Nessun monitor DDC trovato", "No DDC monitor found")
         } else if eventTap == nil {
-            statusLine.title = "Serve il permesso Accessibilità"
+            statusLine.title = L("Serve il permesso Accessibilità", "Accessibility permission needed")
         } else {
             let lim = Prefs.maxLimit > 0 ? "  (max \(limit))" : ""
-            statusLine.title = muted ? "AlfredO · muto" : "AlfredO · volume \(volume)\(lim)"
+            statusLine.title = muted ? L("AlfredO · muto", "AlfredO · muted") : "AlfredO · volume \(volume)\(lim)"
         }
         slider.doubleValue = muted ? 0 : percent()
         slider.isEnabled = ddc != nil
@@ -319,7 +320,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             i.state = (i.representedObject as? String) == indicatorStyle.rawValue ? .on : .off
         }
         valueInBarItem.state = showValueInMenuBar ? .on : .off
-        moveHUDItem.title = hud.isPositioning ? "Fine spostamento (salva la posizione)" : "Sposta l'indicatore…"
+        moveHUDItem.title = hud.isPositioning ? L("Fine spostamento (salva la posizione)", "Done moving (save the position)") : L("Sposta l'indicatore…", "Move the indicator…")
         resetHUDItem.isEnabled = hud.hasCustomPosition && !hud.isPositioning
         updateMenuBarTitle()
     }
@@ -682,22 +683,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 // Modalità CLI: AlfredO --get | --set <valore> | --vcp <codice hex> [valore]
 let args = CommandLine.arguments
 if args.count > 1 {
-    guard let found = DDC.findExternal() else { print("Nessun monitor DDC trovato"); exit(1) }
+    guard let found = DDC.findExternal() else { print(L("Nessun monitor DDC trovato", "No DDC monitor found")); exit(1) }
     if args[1] == "--vcp", args.count > 2, let code = UInt8(args[2].replacingOccurrences(of: "0x", with: ""), radix: 16) {
         // Lettura/scrittura di un codice VCP qualsiasi: --vcp CA  oppure  --vcp CA 1
         if args.count > 3, let v = Int(args[3]) {
             found.0.write(code, v)
-            print(String(format: "VCP 0x%02X impostato a %d", code, v))
+            print(String(format: L("VCP 0x%02X impostato a %d", "VCP 0x%02X set to %d"), code, v))
         } else if let r = found.0.read(code) {
             print(String(format: "VCP 0x%02X: %d / %d", code, r.current, r.max))
         } else {
-            print(String(format: "VCP 0x%02X: nessuna risposta (non supportato?)", code))
+            print(String(format: L("VCP 0x%02X: nessuna risposta (non supportato?)", "VCP 0x%02X: no answer (not supported?)"), code))
         }
     } else if args[1] == "--set", args.count > 2, let v = Int(args[2]) {
         found.0.write(DDC.volumeVCP, v)
-        print("Volume impostato a \(v)")
+        print(L("Volume impostato a \(v)", "Volume set to \(v)"))
     } else {
-        print(found.current.map { "Volume: \($0) / \(found.max)" } ?? "Monitor trovato (solo scrittura, lettura non supportata)")
+        print(found.current.map { "Volume: \($0) / \(found.max)" } ?? L("Monitor trovato (solo scrittura, lettura non supportata)", "Monitor found (write-only, reading not supported)"))
     }
     exit(0)
 }

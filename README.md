@@ -48,7 +48,7 @@ When your Mac sends its sound to a monitor (HDMI or DisplayPort), macOS cannot c
 - 🔄 **Reconnect monitor** (⌘R): useful after unplugging and plugging the cable back in.
 - 💻 **Command line:** `--get` and `--set` to read and set the volume from Terminal or scripts.
 
-> The app's menus are in Italian for now; an English interface is planned.
+> 🌐 **Language:** the app speaks **English** and **Italian** and follows your Mac's language. You can also choose a language just for AlfredO in *System Settings → General → Language & Region → Applications*.
 
 <p align="center"><img src="assets/themes.png" width="760" alt="The indicator themes: Hi-End, VU meter, Classic"></p>
 
@@ -292,7 +292,6 @@ They are stored in `UserDefaults` (domain `it.piratepixel.alfredo`):
 - Brightness with the F1/F2 keys (VCP `0x10`)
 - Switching the monitor's input (VCP `0x60`)
 - Support for several monitors
-- English interface
 - Developer ID signing and notarisation
 - Support for Intel Macs (through `IOFramebuffer` / `IOI2CSendRequest`)
 

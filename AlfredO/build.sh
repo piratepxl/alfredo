@@ -26,12 +26,21 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleDisplayName</key><string>AlfredO</string>
   <key>CFBundleExecutable</key><string>AlfredO</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>it</string></array>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST
+
+# 4. Lingue: le cartelle .lproj fanno comparire AlfredO in
+#    Impostazioni di Sistema → Generali → Lingua e Zona → Applicazioni
+for lang in en it; do
+  mkdir -p "$APP/Contents/Resources/$lang.lproj"
+  printf '"CFBundleDisplayName" = "AlfredO";\n' > "$APP/Contents/Resources/$lang.lproj/InfoPlist.strings"
+done
 
 rm -rf "$TMP"
 codesign --force --sign - "$APP"

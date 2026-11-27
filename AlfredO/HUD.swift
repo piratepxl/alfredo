@@ -11,9 +11,9 @@ enum IndicatorStyle: String, CaseIterable {
         switch self {
         case .hiEnd: return "AlfredO · Hi-End"
         case .vu: return "AlfredO · VU meter"
-        case .classic: return "AlfredO · Classico"
-        case .macOS: return "OSD originale di macOS"
-        case .none: return "Nessuno (lascia l'OSD del monitor)"
+        case .classic: return L("AlfredO · Classico", "AlfredO · Classic")
+        case .macOS: return L("OSD originale di macOS", "Original macOS OSD")
+        case .none: return L("Nessuno (lascia l'OSD del monitor)", "None (leave the monitor's OSD)")
         }
     }
     /// I temi disegnati da AlfredO (gli altri due non usano il nostro pannello).
@@ -39,7 +39,7 @@ final class VolumeHUD {
     private let panel: NSPanel
     private let view = HUDView(frame: .zero)
     private let blur = NSVisualEffectView()
-    private let hint = NSTextField(labelWithString: "Trascina l'indicatore · doppio clic per finire")
+    private let hint = NSTextField(labelWithString: L("Trascina l'indicatore · doppio clic per finire", "Drag the indicator · double-click when done"))
     private var hideWork: DispatchWorkItem?
     private let hintHeight: CGFloat = 26
 
