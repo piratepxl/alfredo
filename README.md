@@ -1,5 +1,10 @@
 <p align="center"><img src="assets/banner.png" width="100%" alt="AlfredO — Audio Output: il volume del tuo monitor, di nuovo sui tasti del Mac"></p>
 
+<p align="center">
+  <a href="https://github.com/piratepxl/alfredo/releases/latest/download/AlfredO.zip"><b>⬇︎ Scarica AlfredO per Mac</b></a>
+  · macOS 14+ · Apple Silicon · <a href="https://github.com/piratepxl/alfredo/releases/latest">note di rilascio</a>
+</p>
+
 ---
 
 **AlfredO** è una piccola app per macOS che vive nella barra dei menu e regola **il volume degli altoparlanti del monitor esterno** con i tasti volume della tastiera del Mac, tramite **DDC/CI**.
@@ -84,6 +89,10 @@ cd AlfredO
 Lo script compila l'app con `swiftc`, disegna l'icona (il baffo) e la converte in `AppIcon.icns` con `iconutil`, poi crea il pacchetto `build/AlfredO.app` con il suo `Info.plist` e una firma locale (ad-hoc). Non serve un progetto Xcode e non ci sono immagini da mantenere a mano: l'icona è generata dal codice.
 
 ## Installazione e primo avvio
+
+**Versione pronta:** scarica [AlfredO.zip](https://github.com/piratepxl/alfredo/releases/latest/download/AlfredO.zip) dalle [release](https://github.com/piratepxl/alfredo/releases/latest), aprilo e segui i passi qui sotto (non serve compilare). L'app non è firmata con un certificato Apple: al primo avvio macOS la blocca, e va sbloccata da **Impostazioni di Sistema → Privacy e sicurezza → Apri comunque** (oppure con `xattr -dr com.apple.quarantine /Applications/AlfredO.app`).
+
+**Dal codice:** compila con `./build.sh` come descritto sopra.
 
 1. Sposta `build/AlfredO.app` nella cartella **Applicazioni**. "Avvia al login" funziona in modo affidabile solo da lì.
 2. Avvia l'app: nella barra dei menu compare il marchio **AO con il baffo**.
