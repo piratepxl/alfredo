@@ -2,13 +2,18 @@
 // Usa logo e icona già generati in assets/ e disegna dal vivo i temi dell'indicatore.
 //
 // Uso: swiftc Mustache.swift HUD.swift tools/make_banner/main.swift -o make_banner
-//      ./make_banner <cartella assets>
-// Produce: banner.png (2560×1280, per il README) e social-preview.png (1280×640, per GitHub)
+//      ./make_banner <cartella assets> [it|en]
+// Produce: banner.png (2560×1280, per il README), social-preview.png (1280×640, per GitHub)
+// e site-card.png (per il sito). Con "en" produce banner-en.png e social-preview-en.png.
 
 import AppKit
 
 let _ = NSApplication.shared
 let assets = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "../assets")
+let english = CommandLine.arguments.count > 2 && CommandLine.arguments[2] == "en"
+let suffix = english ? "-en" : ""
+let tagline = english ? ["Your monitor's volume,", "back on your Mac's keys."]
+                      : ["Il volume del tuo monitor,", "di nuovo sui tasti del Mac."]
 guard let logo = NSImage(contentsOf: assets.appendingPathComponent("logo-dark.png")),
       let icon = NSImage(contentsOf: assets.appendingPathComponent("icon.png")) else {
     print("Mancano logo-dark.png o icon.png in \(assets.path)"); exit(1)
@@ -56,8 +61,8 @@ let logoW: CGFloat = 560, logoH = logoW * logo.size.height / logo.size.width
 logo.draw(in: NSRect(x: 64, y: 300, width: logoW, height: logoH))
 
 let tagFont = NSFont(name: "AvenirNext-Regular", size: 27) ?? .systemFont(ofSize: 27)
-text("Il volume del tuo monitor,", tagFont, Palette.silver, at: NSPoint(x: 92, y: 246))
-text("di nuovo sui tasti del Mac.", tagFont, Palette.silver, at: NSPoint(x: 92, y: 212))
+text(tagline[0], tagFont, Palette.silver, at: NSPoint(x: 92, y: 246))
+text(tagline[1], tagFont, Palette.silver, at: NSPoint(x: 92, y: 212))
 
 let chipFont = NSFont(name: "AvenirNext-DemiBold", size: 13) ?? .systemFont(ofSize: 13, weight: .semibold)
 var x: CGFloat = 92
@@ -97,7 +102,7 @@ text("by PIRATEPIXEL", sigFont, Palette.gold.withAlphaComponent(0.8), kern: 3, a
 NSGraphicsContext.restoreGraphicsState()
 
 let png = rep.representation(using: .png, properties: [:])!
-try! png.write(to: assets.appendingPathComponent("banner.png"))
+try! png.write(to: assets.appendingPathComponent("banner\(suffix).png"))
 // versione 1280×640 per l'anteprima social di GitHub
 let small = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(W), pixelsHigh: Int(H), bitsPerSample: 8,
                              samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
@@ -107,12 +112,13 @@ NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: small)
 NSGraphicsContext.current?.imageInterpolation = .high
 rep.draw(in: NSRect(x: 0, y: 0, width: W, height: H))
 NSGraphicsContext.restoreGraphicsState()
-try! small.representation(using: .png, properties: [:])!.write(to: assets.appendingPathComponent("social-preview.png"))
-print("Scritti banner.png (2560×1280) e social-preview.png (1280×640)")
+try! small.representation(using: .png, properties: [:])!.write(to: assets.appendingPathComponent("social-preview\(suffix).png"))
+print("Scritti banner\(suffix).png (2560×1280) e social-preview\(suffix).png (1280×640)")
 
 // MARK: - Versione per il sito piratepixel.it (riquadro della scheda, verticale 5:6)
 // Stesso fondo e stessi elementi della copertina: logo grande in alto, temi sotto.
-do {
+// Non contiene testo in lingua, quindi viene generata solo una volta (versione italiana).
+if !english {
     let w: CGFloat = 600, h: CGFloat = 720
     let site = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(w * 2), pixelsHigh: Int(h * 2), bitsPerSample: 8,
                                 samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,

@@ -1,165 +1,171 @@
-<p align="center"><img src="assets/banner.png" width="100%" alt="AlfredO — Audio Output: il volume del tuo monitor, di nuovo sui tasti del Mac"></p>
+<p align="center"><img src="assets/banner-en.png" width="100%" alt="AlfredO — Audio Output: your monitor's volume, back on your Mac's keys"></p>
 
 <p align="center">
-  <a href="https://github.com/piratepxl/alfredo/releases/latest/download/AlfredO.zip"><b>⬇︎ Scarica AlfredO per Mac</b></a>
-  · macOS 14+ · Apple Silicon · <a href="https://github.com/piratepxl/alfredo/releases/latest">note di rilascio</a>
+  🇬🇧 English · 🇮🇹 <a href="README.it.md">Italiano</a> · 🌐 <a href="https://www.piratepixel.it/#alfredo">piratepixel.it</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/piratepxl/alfredo/releases/latest/download/AlfredO.zip"><b>⬇︎ Download AlfredO for Mac</b></a>
+  · macOS 14+ · Apple silicon · <a href="https://github.com/piratepxl/alfredo/releases/latest">release notes</a>
 </p>
 
 ---
 
-**AlfredO** è una piccola app per macOS che vive nella barra dei menu e regola **il volume degli altoparlanti del monitor esterno** con i tasti volume della tastiera del Mac, tramite **DDC/CI**.
+**AlfredO** is a small macOS menu bar app that controls **the volume of your external monitor's speakers** with the volume keys on your Mac's keyboard, over **DDC/CI**.
 
-Quando l'audio del Mac esce verso un monitor (HDMI o DisplayPort), macOS non può cambiarne il volume: il cursore resta grigio e i tasti volume non fanno niente. AlfredO intercetta quei tasti e manda il comando direttamente al monitor, che regola i propri altoparlanti.
+When your Mac sends its sound to a monitor (HDMI or DisplayPort), macOS cannot change its volume: the slider is greyed out and the volume keys do nothing. AlfredO, your audio technician, catches those keys and sends the command straight to the monitor, which adjusts its own speakers.
 
-> Sviluppata e testata su **Mac mini M1** con un **LG HDR 4K** collegato alla porta **HDMI** del Mac, su macOS 27.
+> Built and tested on an **M1 Mac mini** with an **LG HDR 4K** connected to the Mac's **HDMI** port, on macOS 27.
 
 ---
 
-## Funzionalità
+## Features
 
-- 🔊 **Tasti volume su e giù:** regolano direttamente il volume del monitor.
-- 🎚️ **Passo da audiofilo:** dal menu *Passo del volume* scegli 1 (finissimo, il default), 2, 3, 5 oppure lo standard di macOS (1/16 della scala). Con **⌥ Opzione + ⇧ Maiusc** il passo è sempre 1.
-- 🔇 **Tasto muto:** porta il volume a 0 e al secondo tocco ripristina il valore precedente, con una dissolvenza morbida (*fade*).
-- ⚡ **Accelerazione:** un tocco cambia il volume di un passo; tenendo premuto, il passo cresce gradualmente (×2, ×4, ×8).
-- 🛑 **Volume massimo:** un limite (50–90) che i tasti non possono superare, per proteggere udito e altoparlanti.
-- 0️⃣ **Ripartenza da zero:** dal muto o da 0, il primo tocco di "volume su" porta a un valore scelto (5–20) invece che a 1.
-- 🎼 **Preset:** *Notte*, *Film* e *Musica* (15, 40, 55 di default), richiamabili dal menu o con ⌃⌥1/2/3. Il volume attuale si può memorizzare in ciascun preset.
-- ⌨️ **Scorciatoie globali:** ⌃⌥↑ / ⌃⌥↓ per il volume (anche tenendo premuto), ⌃⌥0 per il muto, ⌃⌥1/2/3 per i preset. Funzionano sempre, anche se l'audio non esce dal monitor.
-- 🖱️ **Rotellina sull'icona:** girando la rotellina del mouse (o scorrendo sul trackpad) sopra il marchio nella barra dei menu, il volume cambia.
-- 🔄 **Segue i tasti del monitor:** se cambi il volume dai tasti dell'LG, AlfredO se ne accorge entro pochi secondi.
-- 🌙 **Ripristino al risveglio:** quando Mac o monitor escono dallo stop, AlfredO riapplica l'ultimo volume.
-- 🪟 **Indicatore a schermo con temi:** dal menu *Indicatore a schermo* scegli tra
-  - **Hi-End:** pannello nero, valore esatto in grande, barra oro con tacche;
-  - **VU meter:** quadrante analogico color crema con lancetta e zona rossa;
-  - **Classico:** simile all'indicatore di macOS, con il valore numerico;
-  - **OSD originale di macOS:** l'indicatore di sistema;
-  - **Nessuno:** AlfredO non mostra nulla, e resta solo l'eventuale OSD del monitor.
+- 🔊 **Volume up and down keys:** they set the monitor's volume directly.
+- 🎚️ **Audiophile steps:** in the *Volume step* menu choose 1 (finest, the default), 2, 3, 5 or the macOS standard (1/16 of the range). With **⌥ Option + ⇧ Shift** the step is always 1.
+- 🔇 **Mute key:** sets the volume to 0 and restores the previous value on the second press, with a gentle fade.
+- ⚡ **Acceleration:** a single press moves one step; hold the key and the step grows gradually (×2, ×4, ×8).
+- 🛑 **Maximum volume:** a limit (50–90) the keys cannot go past, to protect your ears and speakers.
+- 0️⃣ **Start from zero:** from mute or 0, the first "volume up" jumps to a value you choose (5–20) instead of 1.
+- 🎼 **Presets:** *Night*, *Film* and *Music* (15, 40, 55 by default), from the menu or with ⌃⌥1/2/3. You can store the current volume in any preset.
+- ⌨️ **Global shortcuts:** ⌃⌥↑ / ⌃⌥↓ for volume (also when held), ⌃⌥0 for mute, ⌃⌥1/2/3 for presets. They always work, even when the sound is not going to the monitor.
+- 🖱️ **Scroll on the icon:** scroll the mouse wheel (or the trackpad) over the menu bar icon to change the volume.
+- 🔄 **Follows the monitor's buttons:** if you change the volume with the monitor's own buttons, AlfredO notices within a few seconds.
+- 🌙 **Restore on wake:** when the Mac or the monitor wakes up, AlfredO applies the last volume again.
+- 🪟 **On-screen indicator with themes:** in the *On-screen indicator* menu choose between
+  - **Hi-End:** black panel, exact value in large digits, gold bar with tick marks;
+  - **VU meter:** cream analogue dial with a needle and a red zone;
+  - **Classic:** similar to the macOS indicator, with the numeric value;
+  - **Original macOS OSD:** the system indicator;
+  - **None:** AlfredO shows nothing, leaving only the monitor's own OSD, if it has one.
 
-  L'indicatore compare sullo schermo dove si trova il mouse. La voce *Anteprima* lo mostra subito.
-- ✋ **Indicatore spostabile:** con *Indicatore a schermo → Sposta l'indicatore…* l'indicatore resta fermo con un bordo tratteggiato: trascinalo dove vuoi (per esempio lontano dall'OSD del monitor) e fai doppio clic, oppure scegli *Fine spostamento*. La posizione viene ricordata in proporzione allo schermo; *Posizione predefinita* la riporta in basso al centro.
-- 🔢 **Volume nella barra dei menu:** se lo attivi, accanto al marchio compare il valore attuale.
-- 🎛️ **Cursore nel menu:** il volume si regola anche col mouse dalla barra dei menu.
-- 🎧 **"Solo se l'audio esce dal monitor"** (attiva di default): se l'uscita audio è un'altra (casse del Mac, cuffie, AirPods), i tasti funzionano come sempre.
-- 🚀 **Avvia al login:** attivabile dal menu.
-- 🔄 **Ricollega monitor** (⌘R): utile dopo aver scollegato e ricollegato il cavo.
-- 💻 **Riga di comando:** `--get` e `--set` per leggere e impostare il volume da Terminale o da script.
+  The indicator appears on the screen where the mouse pointer is. *Preview* shows it right away.
+- ✋ **Movable indicator:** with *On-screen indicator → Move the indicator…* the indicator stays on screen with a dashed border: drag it wherever you like (for example away from the monitor's OSD) and double-click it, or choose *Done moving*. The position is remembered relative to the screen; *Default position* puts it back at the bottom centre.
+- 🔢 **Volume in the menu bar:** if you turn it on, the current value appears next to the icon.
+- 🎛️ **Slider in the menu:** you can also set the volume with the mouse from the menu bar.
+- 🎧 **"Only when sound goes to the monitor"** (on by default): if the audio output is something else (the Mac's speakers, headphones, AirPods), the keys work as usual.
+- 🚀 **Open at login:** from the menu.
+- 🔄 **Reconnect monitor** (⌘R): useful after unplugging and plugging the cable back in.
+- 💻 **Command line:** `--get` and `--set` to read and set the volume from Terminal or scripts.
 
-<p align="center"><img src="assets/themes.png" width="760" alt="I temi dell'indicatore: Hi-End, VU meter, Classico"></p>
+> The app's menus are in Italian for now; an English interface is planned.
 
-## Monitor compatibili
+<p align="center"><img src="assets/themes.png" width="760" alt="The indicator themes: Hi-End, VU meter, Classic"></p>
 
-AlfredO funziona con **qualsiasi monitor che abbia altoparlanti e supporti il DDC/CI** con il comando di volume standard (VCP `0x62`), di qualunque marca: LG, Dell, Samsung, BenQ, ASUS, AOC, Philips, ViewSonic, Eizo… Non c'è un elenco chiuso di modelli: il protocollo è uno standard VESA.
+## Compatible monitors
 
-| Situazione | Funziona? |
-|------------|-----------|
-| Monitor con altoparlanti e DDC/CI attivo | ✅ Sì |
-| Porta USB-C / Thunderbolt del Mac (anche con adattatori USB-C→HDMI/DP) | ✅ Sì |
-| Porta HDMI del Mac mini M1 / M2 | ✅ Sì (indirizzo `0xB7`, scelto in automatico) |
-| Porta HDMI di MacBook Pro / Mac Studio / Mac mini M2 Pro e successivi | ✅ Di norma sì |
-| Monitor senza altoparlanti (audio dal jack o da casse esterne) | ⚠️ Dipende: alcuni regolano il volume del jack cuffie |
-| Dock o adattatori **DisplayLink** | ❌ No: non trasmettono il DDC |
-| La maggior parte dei **televisori** | ❌ No: di solito non supportano il DDC (servirebbe HDMI-CEC) |
-| Mac **Intel** | ❌ Non ancora |
-| **Più monitor insieme** | ⚠️ Per ora AlfredO comanda il primo che risponde |
+AlfredO works with **any monitor that has speakers and supports DDC/CI** with the standard volume command (VCP `0x62`), from any brand: LG, Dell, Samsung, BenQ, ASUS, AOC, Philips, ViewSonic, Eizo… There is no closed list of models: the protocol is a VESA standard.
 
-**Testato:** LG 34WK95U (HDMI su Mac mini M1).
+| Setup | Works? |
+|-------|--------|
+| Monitor with speakers and DDC/CI enabled | ✅ Yes |
+| USB-C / Thunderbolt port on the Mac (also with USB-C→HDMI/DP adapters) | ✅ Yes |
+| HDMI port on the M1 / M2 Mac mini | ✅ Yes (address `0xB7`, picked automatically) |
+| HDMI port on MacBook Pro / Mac Studio / M2 Pro Mac mini and later | ✅ Usually yes |
+| Monitor without speakers (audio from the jack or external speakers) | ⚠️ It depends: some adjust the headphone jack volume |
+| **DisplayLink** docks or adapters | ❌ No: they do not pass DDC through |
+| Most **TVs** | ❌ No: they usually do not support DDC (HDMI-CEC would be needed) |
+| **Intel** Macs | ❌ Not yet |
+| **Several monitors at once** | ⚠️ For now AlfredO controls the first one that answers |
 
-Per controllare un monitor senza avviare l'app:
+**Tested:** LG 34WK95U (HDMI on an M1 Mac mini).
+
+To check a monitor without starting the app:
 
 ```bash
 ./build/AlfredO.app/Contents/MacOS/AlfredO --get
 ```
 
-Se risponde con `Volume: X / 100`, il monitor è compatibile.
+If it answers `Volume: X / 100`, the monitor is compatible.
 
-## Requisiti
+## Requirements
 
-- Mac con **Apple Silicon** (M1, M2, M3, M4…). I Mac Intel non sono supportati: usano un'altra API per il DDC.
-- macOS 14 Sonoma o successivo.
-- Un monitor con **DDC/CI attivo**: va abilitato nel menu del monitor, alla voce "DDC/CI" o simile. Il monitor deve anche permettere di regolare il volume tramite DDC (codice VCP `0x62`).
-- Xcode o i **Command Line Tools**, per compilare (`xcode-select --install`).
+- A Mac with **Apple silicon** (M1, M2, M3, M4…). Intel Macs are not supported: they use a different API for DDC.
+- macOS 14 Sonoma or later.
+- A monitor with **DDC/CI enabled**: turn it on in the monitor's menu, under "DDC/CI" or similar. The monitor must also allow volume control over DDC (VCP code `0x62`).
+- Xcode or the **Command Line Tools**, to build it (`xcode-select --install`).
 
-## Compilazione
+## Building
 
 ```bash
 cd AlfredO
 ./build.sh
 ```
 
-Lo script compila l'app con `swiftc`, disegna l'icona (il baffo) e la converte in `AppIcon.icns` con `iconutil`, poi crea il pacchetto `build/AlfredO.app` con il suo `Info.plist` e una firma locale (ad-hoc). Non serve un progetto Xcode e non ci sono immagini da mantenere a mano: l'icona è generata dal codice.
+The script compiles the app with `swiftc`, draws the icon (the moustache) and turns it into `AppIcon.icns` with `iconutil`, then creates the `build/AlfredO.app` bundle with its `Info.plist` and a local (ad-hoc) signature. No Xcode project is needed and there are no images to maintain by hand: the icon is generated from code.
 
-## Installazione e primo avvio
+## Installation and first launch
 
-**Versione pronta:** scarica [AlfredO.zip](https://github.com/piratepxl/alfredo/releases/latest/download/AlfredO.zip) dalle [release](https://github.com/piratepxl/alfredo/releases/latest), aprilo e segui i passi qui sotto (non serve compilare). L'app non è firmata con un certificato Apple: al primo avvio macOS la blocca, e va sbloccata da **Impostazioni di Sistema → Privacy e sicurezza → Apri comunque** (oppure con `xattr -dr com.apple.quarantine /Applications/AlfredO.app`).
+**Ready-made app:** download [AlfredO.zip](https://github.com/piratepxl/alfredo/releases/latest/download/AlfredO.zip) from the [releases](https://github.com/piratepxl/alfredo/releases/latest), unzip it and follow the steps below (no need to build it). The app is not signed with an Apple certificate: on first launch macOS blocks it, and you unblock it from **System Settings → Privacy & Security → Open Anyway** (or with `xattr -dr com.apple.quarantine /Applications/AlfredO.app`).
 
-**Dal codice:** compila con `./build.sh` come descritto sopra.
+**From source:** build it with `./build.sh` as described above.
 
-1. Sposta `build/AlfredO.app` nella cartella **Applicazioni**. "Avvia al login" funziona in modo affidabile solo da lì.
-2. Avvia l'app: nella barra dei menu compare il marchio **AO con il baffo**.
-3. macOS chiede il permesso **Accessibilità** (Impostazioni di Sistema → Privacy e sicurezza → Accessibilità). Concedilo: serve per intercettare i tasti volume. L'app se ne accorge da sola entro pochi secondi.
-4. Chiudi altre app che controllano il volume del monitor, altrimenti si contendono i tasti.
+1. Move `AlfredO.app` to the **Applications** folder. "Open at login" only works reliably from there.
+2. Open the app: the **AO with the moustache** icon appears in the menu bar.
+3. macOS asks for the **Accessibility** permission (System Settings → Privacy & Security → Accessibility). Grant it: it is needed to catch the volume keys. The app notices on its own within a few seconds.
+4. Quit any other app that controls the monitor's volume, otherwise they fight over the keys.
 
-> ⚠️ Ogni volta che ricompili, la firma ad-hoc cambia e macOS può chiedere di nuovo il permesso Accessibilità. Se i tasti smettono di funzionare dopo una ricompilazione, rimuovi l'app dall'elenco Accessibilità e aggiungila di nuovo.
+> ⚠️ Every time you rebuild, the ad-hoc signature changes and macOS may ask for the Accessibility permission again. If the keys stop working after a rebuild, remove the app from the Accessibility list and add it again.
 
-## Uso da riga di comando
+## Command line
 
 ```bash
-# Legge il volume attuale del monitor
+# Read the monitor's current volume
 ./build/AlfredO.app/Contents/MacOS/AlfredO --get
 # → Volume: 81 / 100
 
-# Imposta il volume a 50
+# Set the volume to 50
 ./build/AlfredO.app/Contents/MacOS/AlfredO --set 50
 
-# Legge o scrive un qualsiasi codice VCP (esadecimale)
-./build/AlfredO.app/Contents/MacOS/AlfredO --vcp 10        # luminosità
-./build/AlfredO.app/Contents/MacOS/AlfredO --vcp 62 30     # volume a 30
+# Read or write any VCP code (hexadecimal)
+./build/AlfredO.app/Contents/MacOS/AlfredO --vcp 10        # brightness
+./build/AlfredO.app/Contents/MacOS/AlfredO --vcp 62 30     # volume to 30
 ```
 
-In modalità riga di comando l'app non apre l'interfaccia e non chiede permessi.
+In command-line mode the app opens no interface and asks for no permissions.
 
 ---
 
-## Come funziona
+## How it works
 
-### 1. DDC/CI in breve
+### 1. DDC/CI in short
 
-**DDC/CI** (Display Data Channel / Command Interface) è uno standard VESA che permette al computer di parlare con il monitor attraverso il cavo video, su un canale **I²C**. I comandi sono definiti dallo standard **MCCS**, che assegna un codice "VCP" a ciascuna impostazione:
+**DDC/CI** (Display Data Channel / Command Interface) is a VESA standard that lets the computer talk to the monitor through the video cable, over an **I²C** channel. The commands are defined by the **MCCS** standard, which gives each setting a "VCP" code:
 
-| Codice VCP | Impostazione |
-|-----------:|--------------|
-| `0x10` | Luminosità |
-| `0x12` | Contrasto |
-| `0x62` | **Volume audio** |
-| `0x8D` | Muto (non tutti i monitor lo supportano) |
+| VCP code | Setting |
+|---------:|---------|
+| `0x10` | Brightness |
+| `0x12` | Contrast |
+| `0x62` | **Audio volume** |
+| `0x8D` | Mute (not every monitor supports it) |
 
-Il monitor risponde all'indirizzo I²C `0x37`; il computer usa come indirizzo sorgente `0x51`.
+The monitor answers at I²C address `0x37`; the computer uses `0x51` as its source address.
 
-**Pacchetto di scrittura** ("Set VCP Feature"):
+**Write packet** ("Set VCP Feature"):
 
 ```
-0x84  0x03  <vcp>  <valore_alto>  <valore_basso>  <checksum>
+0x84  0x03  <vcp>  <value_high>  <value_low>  <checksum>
 ```
 
-**Pacchetto di lettura** ("Get VCP Feature"):
+**Read packet** ("Get VCP Feature"):
 
 ```
 0x82  0x01  <vcp>  <checksum>
 ```
 
-Il **checksum** è lo XOR di `0x6E` (cioè `0x37 << 1`, l'indirizzo di destinazione), di `0x51` e di tutti i byte del pacchetto.
+The **checksum** is the XOR of `0x6E` (that is `0x37 << 1`, the destination address), of `0x51` and of every byte of the packet.
 
-La **risposta** a una lettura è di 11–12 byte:
+The **reply** to a read is 11–12 bytes long:
 
 ```
-6E 88 02 <esito> <vcp> <tipo> <max_hi> <max_lo> <cur_hi> <cur_lo> <checksum>
+6E 88 02 <result> <vcp> <type> <max_hi> <max_lo> <cur_hi> <cur_lo> <checksum>
 ```
 
-Esempio reale del nostro LG, per il volume: `6E 88 02 00 62 00 00 64 00 51 …`, cioè massimo `0x64` = 100 e valore attuale `0x51` = 81.
+A real example from our LG, for the volume: `6E 88 02 00 62 00 00 64 00 51 …`, meaning maximum `0x64` = 100 and current value `0x51` = 81.
 
-### 2. DDC su Apple Silicon: `IOAVService`
+### 2. DDC on Apple silicon: `IOAVService`
 
-Sui Mac Apple Silicon il vecchio framework `IOFramebuffer`/`IOI2C` non esiste più. Il DDC passa per alcune funzioni **private** di IOKit, che l'app dichiara con `@_silgen_name`:
+On Apple silicon Macs the old `IOFramebuffer`/`IOI2C` framework no longer exists. DDC goes through a few **private** IOKit functions, which the app declares with `@_silgen_name`:
 
 ```swift
 IOAVServiceCreateWithService(allocator, io_service_t) -> IOAVService
@@ -167,135 +173,135 @@ IOAVServiceWriteI2C(service, chipAddress, dataAddress, buffer, size) -> IOReturn
 IOAVServiceReadI2C (service, chipAddress, dataAddress, buffer, size) -> IOReturn
 ```
 
-Il servizio si ottiene cercando nel registro IOKit gli oggetti `DCPAVServiceProxy` con proprietà `Location = "External"`.
+The service is found by looking in the IOKit registry for `DCPAVServiceProxy` objects with the property `Location = "External"`.
 
-### 3. Il problema della porta HDMI del Mac mini M1 e la soluzione `0xB7`
+### 3. The M1 Mac mini HDMI port and the `0xB7` fix
 
-Sul **Mac mini M1** (e sui Mac mini M2 base), la porta HDMI non esce direttamente dal chip: passa da un **convertitore DisplayPort→HDMI** (MegaChips **MCDP29xx**, che nel registro IOKit compare come `AppleDCPMCDP29XX`).
+On the **M1 Mac mini** (and the base M2 Mac mini), the HDMI port does not come straight from the chip: it goes through a **DisplayPort→HDMI converter** (MegaChips **MCDP29xx**, which shows up in the IOKit registry as `AppleDCPMCDP29XX`).
 
-Con l'indirizzo standard `0x37`:
+With the standard address `0x37`:
 
-- le scritture vengono accettate (`kIOReturnSuccess`) ma **il monitor non cambia nulla**;
-- le letture restituiscono sempre lo stesso schema ripetuto: `6E 80 BE 6E 80 BE …`. Formalmente è un "null message" DDC, ma lo genera il convertitore, non il monitor.
+- writes are accepted (`kIOReturnSuccess`) but **the monitor does not change anything**;
+- reads always return the same repeating pattern: `6E 80 BE 6E 80 BE …`. Formally it is a DDC "null message", but it comes from the converter, not from the monitor.
 
-Per questo la porta HDMI del Mac mini M1 è spesso indicata come "non supporta il DDC".
+This is why the M1 Mac mini's HDMI port is often described as "not supporting DDC".
 
-**La soluzione:** usare come indirizzo del chip **`0xB7`** invece di `0x37`, cioè lo stesso indirizzo con il **bit 7 alto**. Così il convertitore inoltra davvero la transazione I²C al monitor, che risponde correttamente:
+**The fix:** use **`0xB7`** as the chip address instead of `0x37`, that is the same address with **bit 7 set**. The converter then really forwards the I²C transaction to the monitor, which answers correctly:
 
 ```
 vcp 0x62 → 6E 88 02 00 62 00 00 64 00 51   (volume 81/100) ✅
 ```
 
-Abbiamo verificato scrittura e rilettura: impostato 50, riletto 50; impostato 81, riletto 81.
+We checked both writing and reading back: set 50, read 50; set 81, read 81.
 
-L'app prova automaticamente entrambi gli indirizzi: prima `0x37`, che funziona sulle porte USB-C/Thunderbolt e sugli altri Mac, poi `0xB7`. Sceglie il primo con cui il monitor risponde. Se nessuno dei due risponde in lettura, l'app passa in modalità **solo scrittura**: scala 0–100 e ripartenza dall'ultimo volume salvato.
+The app tries both addresses automatically: first `0x37`, which works on USB-C/Thunderbolt ports and on other Macs, then `0xB7`. It picks the first one the monitor answers on, and remembers it for the next launch. If neither answers a read, the app switches to **write-only** mode: 0–100 scale, starting from the last saved volume.
 
-### 4. Intercettare i tasti volume
+### 4. Catching the volume keys
 
-I tasti multimediali non sono normali eventi di tastiera: arrivano come eventi **`NSSystemDefined`** (tipo 14, sottotipo 8). L'app installa un **`CGEventTap`** a livello di sessione, ed è per questo che serve il permesso Accessibilità. Da ogni evento ricava:
+Media keys are not normal keyboard events: they arrive as **`NSSystemDefined`** events (type 14, subtype 8). The app installs a session-level **`CGEventTap`**, which is why it needs the Accessibility permission. From each event it reads:
 
 ```
-keyCode  = (data1 & 0xFFFF0000) >> 16   // 0 = volume su, 1 = volume giù, 7 = muto
+keyCode  = (data1 & 0xFFFF0000) >> 16   // 0 = volume up, 1 = volume down, 7 = mute
 keyDown  = ((data1 & 0xFF00) >> 8) == 0x0A
 ```
 
-Quando l'app gestisce un tasto, restituisce `nil` e l'evento non arriva a macOS. Così non compare il simbolo "volume non disponibile". Se il tap viene disattivato dal sistema (`tapDisabledByTimeout`), l'app lo riattiva da sola.
+When the app handles a key it returns `nil`, so the event never reaches macOS and the "volume not available" symbol does not appear. If the system disables the tap (`tapDisabledByTimeout`), the app turns it back on by itself.
 
-### 5. Capire se l'audio esce dal monitor
+### 5. Knowing whether the sound goes to the monitor
 
-Con CoreAudio l'app legge il **dispositivo di uscita predefinito** e il suo **tipo di trasporto** (`kAudioDevicePropertyTransportType`). Intercetta i tasti solo se il trasporto è `kAudioDeviceTransportTypeHDMI` o `kAudioDeviceTransportTypeDisplayPort`.
+Through CoreAudio the app reads the **default output device** and its **transport type** (`kAudioDevicePropertyTransportType`). It only catches the keys when the transport is `kAudioDeviceTransportTypeHDMI` or `kAudioDeviceTransportTypeDisplayPort`.
 
-### 6. Prestazioni
+### 6. Performance
 
-Ogni transazione DDC richiede decine di millisecondi, quindi le scritture avvengono su una **coda seriale in background**. Se tieni premuto un tasto, il valore in memoria si aggiorna subito, mentre le scritture vecchie in attesa vengono annullate: al monitor arriva solo l'ultimo valore. Ogni scrittura viene inviata **due volte**, perché alcuni monitor perdono il primo pacchetto.
+Each DDC transaction takes tens of milliseconds, so writes run on a **serial background queue**. When you hold a key the value in memory updates at once, while older pending writes are cancelled: only the latest value reaches the monitor. Each write is sent **twice**, because some monitors drop the first packet.
 
 ---
 
-## Struttura del progetto
+## Project layout
 
 ```
 AlfredO/
-├── main.swift                 # l'app: DDC, HUD, menu, event tap, CLI
-├── HUD.swift                  # indicatore a schermo: temi, OSD di macOS
-├── Extras.swift               # preferenze del volume e scorciatoie globali ⌃⌥
-├── Mustache.swift             # il baffo e il marchio AO + baffo (barra dei menu, indicatore, icona)
-├── tools/make_icon/main.swift # genera l'icona dell'app dal baffo
-├── tools/make_logo/main.swift # genera il logo (versioni chiara, scura e pannello)
-├── tools/make_banner/main.swift # genera copertina, anteprima GitHub e immagine per il sito
-└── build.sh                   # compila l'app, genera AppIcon.icns, firma ad-hoc
+├── main.swift                 # the app: DDC, menu, event tap, CLI
+├── HUD.swift                  # on-screen indicator: themes, macOS OSD
+├── Extras.swift               # volume preferences and global ⌃⌥ shortcuts
+├── Mustache.swift             # the moustache and the AO + moustache mark (menu bar, indicator, icon)
+├── tools/make_icon/main.swift # builds the app icon from the moustache
+├── tools/make_logo/main.swift # builds the logo (light, dark and panel versions)
+├── tools/make_banner/main.swift # builds the cover, GitHub preview and website image (it/en)
+└── build.sh                   # builds the app, generates AppIcon.icns, ad-hoc signature
 assets/
-├── icon.png                   # icona dell'app
-├── logo-light.png             # logo per fondi chiari
-├── logo-dark.png              # logo per fondi scuri
-├── logo-panel.png             # logo su pannello nero (social, presentazioni)
-├── banner.png                 # copertina del README (2560×1280)
-├── social-preview.png         # anteprima social di GitHub (1280×640)
-└── site-card.png              # immagine verticale per la scheda sul sito (1200×1440)
+├── icon.png                   # app icon
+├── logo-light.png             # logo for light backgrounds
+├── logo-dark.png              # logo for dark backgrounds
+├── logo-panel.png             # logo on a black panel (social, slides)
+├── banner.png / banner-en.png # README cover, Italian / English (2560×1280)
+├── social-preview.png / social-preview-en.png # GitHub social preview (1280×640)
+└── site-card.png              # portrait image for the website card (1200×1440)
 ```
 
-Le sezioni di `main.swift`:
+The parts of the code:
 
-| Sezione | Contenuto |
-|---------|-----------|
-| `API private IOAVService` | Dichiarazioni `@_silgen_name` delle funzioni IOKit |
-| `DDC` | Ricerca del monitor, lettura/scrittura VCP, checksum, fallback `0x37`/`0xB7` |
+| Part | Contents |
+|------|----------|
+| `IOAVService private API` | `@_silgen_name` declarations of the IOKit functions |
+| `DDC` | Finding the monitor, VCP read/write, checksum, `0x37`/`0xB7` fallback |
 | `CoreAudio` | `defaultOutputIsDisplay()` |
-| `HUD.swift` | `VolumeHUD` e `HUDView`: temi Hi-End, VU meter, Classico; `NativeOSD` per l'OSD di macOS |
-| `AppDelegate` | Menu nella barra, cursore, preferenze, event tap, gestione dei tasti |
-| Modalità CLI | `--get` / `--set <valore>` |
+| `HUD.swift` | `VolumeHUD` and `HUDView`: Hi-End, VU meter and Classic themes; `NativeOSD` for the macOS OSD |
+| `AppDelegate` | Menu bar menu, slider, preferences, event tap, key handling |
+| CLI mode | `--get` / `--set <value>` / `--vcp <code> [value]` |
 
-## Preferenze salvate
+## Saved preferences
 
-Sono salvate in `UserDefaults` (dominio `it.piratepixel.alfredo`):
+They are stored in `UserDefaults` (domain `it.piratepixel.alfredo`):
 
-| Chiave | Significato |
-|--------|-------------|
-| `onlyDisplay` | Intercetta i tasti solo se l'audio esce dal monitor (default `true`) |
-| `lastVolume` | Ultimo volume impostato, usato in modalità solo scrittura |
-| `hudPosX`, `hudPosY` | Posizione dell'indicatore (centro, in proporzione allo schermo 0…1) |
-| `ddcChip` | Indirizzo DDC che ha funzionato (55 = `0x37`, 183 = `0xB7`), provato per primo all'avvio |
-| `volumeStep` | Passo dei tasti volume (1, 2, 3, 5; 0 = standard macOS) |
-| `indicatorStyle` | Indicatore: `hiEnd`, `vu`, `classic`, `macOS`, `none` |
-| `showValueInMenuBar` | Mostra il valore del volume accanto al marchio |
-| `maxLimit` | Volume massimo (0 = nessun limite) |
-| `resumeFromZero` | Valore di ripartenza da zero (0 = disattivata) |
-| `presets` | I tre preset `[Notte, Film, Musica]` |
-| `acceleration`, `softMute`, `syncWithMonitor`, `restoreOnWake`, `scrollWheel`, `hotKeys` | Interruttori del menu *Comportamento* (tutti attivi di default) |
+| Key | Meaning |
+|-----|---------|
+| `onlyDisplay` | Catch the keys only when the sound goes to the monitor (default `true`) |
+| `lastVolume` | Last volume set, used in write-only mode |
+| `hudPosX`, `hudPosY` | Indicator position (centre, relative to the screen 0…1) |
+| `ddcChip` | DDC address that worked (55 = `0x37`, 183 = `0xB7`), tried first at launch |
+| `volumeStep` | Volume key step (1, 2, 3, 5; 0 = macOS standard) |
+| `indicatorStyle` | Indicator: `hiEnd`, `vu`, `classic`, `macOS`, `none` |
+| `showValueInMenuBar` | Show the volume value next to the icon |
+| `maxLimit` | Maximum volume (0 = no limit) |
+| `resumeFromZero` | Value to start from at zero (0 = off) |
+| `presets` | The three presets `[Night, Film, Music]` |
+| `acceleration`, `softMute`, `syncWithMonitor`, `restoreOnWake`, `scrollWheel`, `hotKeys` | Switches in the *Behaviour* menu (all on by default) |
 
-## Risoluzione problemi
+## Troubleshooting
 
-| Problema | Cosa fare |
-|----------|-----------|
-| Nel menu compare "Nessun monitor DDC trovato" | AlfredO riprova da sola per alcuni minuti e si ricollega quando un monitor viene acceso o collegato. Se non basta: attiva **DDC/CI** nel menu del monitor e usa **Ricollega monitor**; prova `--get` da Terminale. |
-| Nel menu compare "Serve il permesso Accessibilità" | Impostazioni di Sistema → Privacy e sicurezza → Accessibilità → abilita AlfredO. |
-| I tasti non fanno nulla dopo una ricompilazione | Rimuovi e riaggiungi l'app nell'elenco Accessibilità (la firma ad-hoc è cambiata). |
-| I tasti regolano il Mac invece del monitor | Controlla che l'uscita audio sia il monitor, oppure disattiva "Solo se l'audio esce dal monitor". |
-| Il volume va avanti e indietro | Un'altra app di controllo del monitor sta gestendo gli stessi tasti: chiudila. |
+| Problem | What to do |
+|---------|------------|
+| The menu says "No DDC monitor found" | AlfredO keeps trying for a few minutes and reconnects when a monitor is turned on or plugged in. If that is not enough: enable **DDC/CI** in the monitor's menu and use **Reconnect monitor**; try `--get` in Terminal. |
+| The menu says the Accessibility permission is needed | System Settings → Privacy & Security → Accessibility → enable AlfredO. |
+| The keys do nothing after a rebuild | Remove and re-add the app in the Accessibility list (the ad-hoc signature changed). |
+| The keys change the Mac's volume instead of the monitor's | Check that the audio output is the monitor, or turn off "Only when sound goes to the monitor". |
+| The volume jumps back and forth | Another monitor control app is handling the same keys: quit it. |
 
-## Limiti noti
+## Known limitations
 
-- Solo Mac **Apple Silicon**.
-- Usa **API private** di IOKit (`IOAVService*`) e, per l'OSD originale, il framework privato `OSD.framework`: non può andare sul Mac App Store e un futuro aggiornamento di macOS potrebbe romperla.
-- Gestisce **un solo monitor esterno**: il primo che risponde.
-- L'OSD del monitor (per esempio quello dell'LG) compare a ogni cambio di volume via DDC e non si può spegnere: il monitor ignora il comando standard `0xCA`.
-- Il muto è "software": porta il volume a 0 invece di usare il VCP `0x8D`, che molti monitor non supportano.
-- Niente firma con certificato Developer ID: macOS potrebbe avvisare all'apertura di una copia scaricata.
+- **Apple silicon** Macs only.
+- It uses **private** IOKit APIs (`IOAVService*`) and, for the original OSD, the private `OSD.framework`: it cannot go on the Mac App Store and a future macOS update could break it.
+- It controls **one external monitor**: the first one that answers.
+- The monitor's own OSD (for example the LG one) appears on every DDC volume change and cannot be turned off: the monitor ignores the standard `0xCA` command.
+- Mute is done in software: it sets the volume to 0 instead of using VCP `0x8D`, which many monitors do not support.
+- No Developer ID signature: macOS may warn you when you open a downloaded copy.
 
-## Idee per il futuro
+## Ideas for the future
 
-- Luminosità con i tasti F1/F2 (VCP `0x10`)
-- Cambio dell'ingresso del monitor (VCP `0x60`)
-- Supporto a più monitor
-- Firma Developer ID e notarizzazione
-- Supporto ai Mac Intel (via `IOFramebuffer` / `IOI2CSendRequest`)
+- Brightness with the F1/F2 keys (VCP `0x10`)
+- Switching the monitor's input (VCP `0x60`)
+- Support for several monitors
+- English interface
+- Developer ID signing and notarisation
+- Support for Intel Macs (through `IOFramebuffer` / `IOI2CSendRequest`)
 
-## Riferimenti
+## References
 
-- VESA **MCCS** (Monitor Control Command Set) e **DDC/CI**, le specifiche dei codici VCP
-- [m1ddc](https://github.com/waydabber/m1ddc): strumento a riga di comando per il DDC su Apple Silicon
-- [MonitorControl](https://github.com/MonitorControl/MonitorControl): app open source per il controllo dei monitor esterni
+- VESA **MCCS** (Monitor Control Command Set) and **DDC/CI**, the VCP code specifications
+- [m1ddc](https://github.com/waydabber/m1ddc): command-line tool for DDC on Apple silicon
+- [MonitorControl](https://github.com/MonitorControl/MonitorControl): open-source app for controlling external monitors
 
-## Licenza
+## Licence
 
-
-Distribuito con licenza **MIT**: vedi il file [LICENSE](LICENSE).
+Released under the **MIT** licence: see the [LICENSE](LICENSE) file.
