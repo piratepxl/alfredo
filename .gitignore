@@ -1,0 +1,14 @@
+# Build
+AlfredO/build/
+*.app
+*.o
+*.dSYM
+
+# macOS
+.DS_Store
+
+# Icona della cartella creata dal Finder
+Icon?
+
+# Impostazioni locali di Claude Code
+.claude/
